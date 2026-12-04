@@ -2,10 +2,11 @@
   "name": "@jbaran/zymurgy",
   "version": "1.6.1",
   "main": "./lib/index.js",
+  "types": "./lib/index.d.ts",
   "description": "A collection of utilities for estimating beer and wine fermentation",
   "scripts": {
-    "build": "tsc",
-    "test": "tsc -p tsconfig.test.json && jest"
+    "build": "node -e \"require('fs').rmSync('lib', { recursive: true, force: true })\" && tsc",
+    "test": "node -e \"require('fs').rmSync('test-out', { recursive: true, force: true })\" && tsc -p tsconfig.test.json && jest"
   },
   "files": [
     "lib"
