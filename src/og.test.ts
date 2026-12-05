@@ -47,6 +47,9 @@ describe('predictedOG', () => {
   test('converts extract percent when PPG is omitted', () => {
     expect(predictedOG([{ amountLb: 10, extractPercent: 80 }], 75, 5)).toBe(1.055)
   })
+  test('does not round extract percent PPG before summing OG', () => {
+    expect(predictedOG([{ amountLb: 5, extractPercent: 71 }], 75, 5)).toBe(1.024)
+  })
   test('prefers explicit PPG over extract percent', () => {
     expect(predictedOG([{ amountLb: 10, ppg: 36, extractPercent: 80 }], 75, 5)).toBe(1.054)
   })

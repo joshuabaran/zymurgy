@@ -288,11 +288,13 @@ Chalk (`CaCO₃`) Δions are the stoichiometric table values (dissolve-with-CO�
 
 #### `lacticAlkalinityDrop(ml, gallons, strengthPercent?): number`
 
+`strengthPercent` is % by weight (w/w). Uses the 88 % lactic acid density (`1.206 g/mL`) and scales linearly by `strengthPercent`; accurate within ~2 % across 80–88 % food-grade acid and overestimates dilute solutions (for example ~10 % high at 44 % and ~18 % high at 10 %).
+
 | Call | Result |
 |------|--------|
 | `lacticAlkalinityDrop(1, 1, 88)` | 155.6 |
 | `lacticAlkalinityDrop(2, 5, 88)` | 62.2 |
-| `lacticAlkalinityDrop(1, 1, 44)` | 77.8 |
+| `lacticAlkalinityDrop(1, 1, 44)` | 77.8 (about 10 % high) |
 
 Related: `applyLactic`, `lacticAlkalinityDropSI`.
 
@@ -362,7 +364,7 @@ Kai Troester's (Braukaiser) model, in billions of cells grown per gram of extrac
 
 `totalB` is always `startCellsB + grownB` (both rounded to tenths). With `0` starting cells or `0` g of extract, nothing grows. The model has no lower inoculation bound, so very small starting cell counts overestimate growth. Treat results as **±15 %** estimates. The model is stated for stir plates and may overestimate for starters above about 5 L.
 
-Like the rest of the library, only exactly-zero volumes, starting cells, extract, and mash ratios get a sentinel (`0`, `1`, the starting cells, or `NaN` for `strikeTemperatureF`). Negative inputs run through the formulas unchanged. `NaN` inputs propagate as `NaN`; results never come back as `-0`.
+Like the rest of the library, only exactly-zero volumes, starting cells, extract, and mash ratios get a sentinel (`0`, `1`, the starting cells, or `NaN` for `strikeTemperatureF`). Negative inputs run through the formulas unchanged. `NaN` inputs propagate as `NaN`; results never come back as `-0`. Unknown or inherited lookup keys return `NaN` (all-`NaN` ions for water) and take precedence over zero sentinels.
 
 ## Development
 

@@ -1,5 +1,5 @@
 import {describe, expect, test} from '@jest/globals'
-import { HOP_FORM_FACTOR, hopFormFactor, tinsethIBU, tinsethUtilization, whirlpoolTempFactor } from './ibu'
+import { HOP_FORM_FACTOR, HopForm, hopFormFactor, tinsethIBU, tinsethUtilization, whirlpoolTempFactor } from './ibu'
 
 describe('hopFormFactor', () => {
   test('uses 1.1 for pellet', () => {
@@ -14,6 +14,11 @@ describe('hopFormFactor', () => {
   test('treats cryo as pellet for MVP', () => {
     expect(hopFormFactor('cryo')).toBe(hopFormFactor('pellet'))
     expect(hopFormFactor('cryo')).toBe(1.1)
+  })
+  test('returns NaN for untyped prototype, null, undefined, or unknown hop forms', () => {
+    for (const bad of ['toString', 'constructor', '__proto__', 'unknown', null, undefined]) {
+      expect(hopFormFactor(bad as unknown as HopForm)).toBeNaN()
+    }
   })
 })
 
@@ -134,6 +139,23 @@ describe('tinsethIBU', () => {
       { ...base, form: 'whole' },
       { ...base, massG: NaN },
     ], 1.040, 20)).toBeNaN()
+  })
+  test('does not round whirlpoolTempFactor before computing IBU', () => {
+    expect(tinsethIBU([{
+      massG: 60,
+      alphaAcidPercent: 10,
+      timeMin: 30,
+      use: 'whirlpool',
+      form: 'pellet',
+      whirlpoolTempF: 171,
+    }], 1.050, 20)).toBe(10)
+  })
+  test('defaults null hop form to pellet', () => {
+    expect(tinsethIBU([{ ...base, form: null as unknown as HopForm }], 1.040, 20)).toBe(25)
+  })
+  test('returns NaN without throwing for an untyped prototype hop form in a bill', () => {
+    expect(tinsethIBU([{ ...base, form: 'toString' as HopForm }], 1.040, 20)).toBeNaN()
+    expect(tinsethIBU([{ ...base, form: '__proto__' as HopForm }], 1.040, 20)).toBeNaN()
   })
 })
 

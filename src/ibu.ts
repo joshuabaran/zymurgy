@@ -29,14 +29,20 @@ export type TinsethHopAddition = {
 };
 
 export function hopFormFactor(form: HopForm): number {
+  if (!Object.prototype.hasOwnProperty.call(HOP_FORM_FACTOR, form)) {
+    return NaN;
+  }
   return HOP_FORM_FACTOR[form];
 }
 
-export function whirlpoolTempFactor(tempF: number): number {
+function rawWhirlpoolTempFactor(tempF: number): number {
   const t = (tempF - 170) / (212 - 170);
   const factor = 0.15 + 0.85 * t;
-  const clamped = factor < 0.15 ? 0.15 : factor > 1 ? 1 : factor;
-  return Number(clamped.toFixed(3));
+  return factor < 0.15 ? 0.15 : factor > 1 ? 1 : factor;
+}
+
+export function whirlpoolTempFactor(tempF: number): number {
+  return Number(rawWhirlpoolTempFactor(tempF).toFixed(3));
 }
 
 export function tinsethUtilization(preBoilSG: number, timeMin: number): number {
@@ -53,6 +59,7 @@ export function tinsethIBU(
     return 0;
   }
 
+  const bigness = tinsethBigness(preBoilSG);
   let ibu = 0;
   for (const hop of hops) {
     if (hop.use === 'dryHop') {
@@ -60,10 +67,10 @@ export function tinsethIBU(
     }
 
     const form = hopFormFactor(hop.form ?? 'pellet');
-    let utilization = tinsethBigness(preBoilSG) * tinsethTimeFactor(hop.timeMin);
+    let utilization = bigness * tinsethTimeFactor(hop.timeMin);
     if (hop.use === 'whirlpool') {
       const tempF = hop.whirlpoolTempF ?? 212;
-      utilization *= whirlpoolTempFactor(tempF);
+      utilization *= rawWhirlpoolTempFactor(tempF);
     }
 
     const mgPerL = ((hop.alphaAcidPercent / 100) * hop.massG * 1000) / volumeL;

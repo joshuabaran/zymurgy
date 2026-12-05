@@ -5,6 +5,7 @@ import {
   RO_WATER,
   SALT_PPM_PER_G_PER_GAL,
   WATER_SALT_FORMULA,
+  WaterSalt,
   addIons,
   applyLactic,
   applySalts,
@@ -101,12 +102,26 @@ describe('saltIonDelta', () => {
   test('returns zeros for 0 g', () => {
     expect(saltIonDelta('gypsum', 0, 5)).toEqual(RO_WATER)
   })
+  test('returns all-NaN ions for untyped prototype, null, undefined, or unknown salt keys', () => {
+    const allNaN = { ca: NaN, mg: NaN, na: NaN, cl: NaN, so4: NaN, alkalinity: NaN }
+    for (const bad of ['toString', 'constructor', '__proto__', 'unknown', null, undefined]) {
+      const salt = bad as unknown as WaterSalt
+      expect(saltIonDelta(salt, 2, 5)).toEqual(allNaN)
+      expect(saltIonDelta(salt, 2, 0)).toEqual(allNaN)
+    }
+  })
 })
 
 describe('saltIonDeltaPerGramPerLiter', () => {
   test('scales the gal table by liters per US gallon', () => {
     expect(saltIonDeltaPerGramPerLiter('gypsum').ca).toBe(232.8)
     expect(saltIonDeltaPerGramPerLiter('gypsum').so4).toBe(558)
+  })
+  test('returns all-NaN ions for untyped prototype, null, undefined, or unknown salt keys', () => {
+    const allNaN = { ca: NaN, mg: NaN, na: NaN, cl: NaN, so4: NaN, alkalinity: NaN }
+    for (const bad of ['toString', 'constructor', '__proto__', 'unknown', null, undefined]) {
+      expect(saltIonDeltaPerGramPerLiter(bad as unknown as WaterSalt)).toEqual(allNaN)
+    }
   })
 })
 
@@ -167,6 +182,9 @@ describe('troesterMashPH', () => {
   })
   test('estimatedMashPH propagates NaN ions', () => {
     expect(estimatedMashPH({...RO_WATER, ca: NaN}, 2)).toBeNaN()
+  })
+  test('estimatedMashPH uses unrounded residual alkalinity', () => {
+    expect(estimatedMashPH({ca: 121, mg: 10, na: 0, cl: 0, so4: 0, alkalinity: 0}, 2)).toBe(5.44)
   })
 })
 
@@ -265,6 +283,12 @@ describe('applyLactic / applySalts', () => {
   test('addIons propagates NaN in every ion field', () => {
     for (const key of ['ca', 'mg', 'na', 'cl', 'so4', 'alkalinity'] as const) {
       expect(addIons(RO_WATER, {...RO_WATER, [key]: NaN})[key]).toBeNaN()
+    }
+  })
+  test('applySalts returns all-NaN ions for untyped prototype, null, undefined, or unknown salt keys', () => {
+    const allNaN = { ca: NaN, mg: NaN, na: NaN, cl: NaN, so4: NaN, alkalinity: NaN }
+    for (const bad of ['toString', 'constructor', '__proto__', 'unknown', null, undefined]) {
+      expect(applySalts(RO_WATER, [{salt: bad as unknown as WaterSalt, grams: 2}], 5)).toEqual(allNaN)
     }
   })
 })
