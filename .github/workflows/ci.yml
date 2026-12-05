@@ -23,7 +23,7 @@ jobs:
       - run: npm run build
       - name: lib/ matches tsc
         run: |
-          status="$(git status --porcelain -- lib)"
+          status="$(git status --porcelain --ignored=matching -- lib)"
           if [ -n "$status" ]; then
             echo "$status"
             git diff -- lib
@@ -49,7 +49,7 @@ jobs:
       - run: npm run build
       - name: lib/ matches tsc
         run: |
-          status="$(git status --porcelain -- lib)"
+          status="$(git status --porcelain --ignored=matching -- lib)"
           if [ -n "$status" ]; then
             echo "$status"
             git diff -- lib
