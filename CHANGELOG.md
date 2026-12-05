@@ -9,9 +9,13 @@ Planned for **1.7.0**. Behavior changes:
 - **Propagate `NaN` instead of returning `0`**: replaced `|| 0` with `+ 0` across `sgToBrix`, `sgToPlato`, `moreySRM`, `srmToEBC`, `tinsethIBU`, `residualAlkalinity`, `lacticAlkalinityDrop`, `lacticAlkalinityDropSI`, `saltIonDelta`, `addIons`, `applySalts`, `applyLactic`, and `blendWater`. As a result, `estimatedMashPH` now returns `NaN` for `NaN` ions instead of a plausible pH, and `moreySRM` returns `NaN` for negative MCU.
 - **Propagate `NaN` in `starterGrowth` and `starterGrowthPerGram`**: `NaN` in `startCellsB`, `extractGrams`, or `inoculationBPerG` now returns `NaN` across all agitation modes (`stirPlate`, `shaken`, `none`), including `(0, NaN)` and `(NaN, 0)`.
 - **Normalize `-0` to `0`**: numeric returns never emit signed `-0`.
-- **Round once in multi-step calculations**: `predictedOG`, `dmeForGravity`, `tinsethIBU`, and `estimatedMashPH` now compute with unrounded intermediate values instead of calling rounded public helpers (`extractPercentToPPG`, `sgToPoints`, `whirlpoolTempFactor`, `residualAlkalinity`).
-- **Guard untyped lookup keys**: `hopFormFactor`, `saltIonDelta`, `applySalts`, `starterGrowthPerGram`, and `starterGrowth` check own properties instead of walking `Object.prototype`, returning `NaN` (or all-`NaN` `WaterIons`) for unknown or prototype keys instead of functions or `TypeError`.
-- **Hoist loop-invariant `tinsethBigness`** in `tinsethIBU` and document the 80–88 % lactic acid density accuracy range in `README.md`.
+- **Round once in multi-step calculations**: results can change. `dmeForGravity` no longer rounds SG to whole points first, so SGs given to 4 or more decimals can move by up to about 1.4 g per liter of starter (unchanged for 3-decimal SGs). `tinsethIBU` with whirlpool additions can move by 0.1–0.2 IBU, `predictedOG` with `extractPercent` by 0.001 SG, and `estimatedMashPH` by 0.01 pH.
+- **Guard unknown and inherited lookup keys**: unknown or inherited keys (`'toString'`, `'__proto__'`, `null`, `undefined`) passed to `hopFormFactor`, `saltIonDelta`, `saltIonDeltaPerGramPerLiter`, `applySalts`, `starterGrowthPerGram`, or `starterGrowth` now return `NaN` (all-`NaN` ions for water). Previously they threw `TypeError`, returned non-numbers, or, on zero-volume, zero-extract, and over-inoculated paths, returned plausible values such as RO zeros or `{ inoculationRate: 0, grownB: 0, totalB: startCells }`. Invalid keys now take precedence over those sentinels.
+
+Internal and docs:
+
+- Hoist loop-invariant `tinsethBigness` in `tinsethIBU`
+- Document the 80–88 % w/w lactic acid density accuracy range in `README.md`
 
 ## 1.6.1
 

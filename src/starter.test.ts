@@ -137,10 +137,11 @@ describe('starterGrowthPerGram', () => {
     expect(starterGrowthPerGram(3.51, 'shaken')).toBe(0)
     expect(starterGrowthPerGram(3.51, 'none')).toBe(0)
   })
-  test('returns NaN for untyped prototype or unknown agitation keys', () => {
-    expect(starterGrowthPerGram(1, 'constructor' as StarterAgitation)).toBeNaN()
-    expect(starterGrowthPerGram(1, 'toString' as StarterAgitation)).toBeNaN()
-    expect(starterGrowthPerGram(1, 'unknown' as StarterAgitation)).toBeNaN()
+  test('returns NaN for untyped prototype, null, undefined, or unknown agitation keys', () => {
+    for (const bad of ['constructor', 'toString', '__proto__', 'unknown', null, undefined]) {
+      expect(starterGrowthPerGram(1, bad as unknown as StarterAgitation)).toBeNaN()
+      expect(starterGrowthPerGram(5, bad as unknown as StarterAgitation)).toBeNaN()
+    }
   })
 })
 
@@ -198,8 +199,13 @@ describe('starterGrowth', () => {
       expect(starterGrowth(NaN, 0, agitation)).toEqual({ inoculationRate: NaN, grownB: NaN, totalB: NaN })
     }
   })
-  test('returns NaN growth for untyped prototype or unknown agitation keys', () => {
-    expect(starterGrowth(100, 100, 'toString' as StarterAgitation)).toEqual({ inoculationRate: NaN, grownB: NaN, totalB: NaN })
-    expect(starterGrowth(0, 100, 'constructor' as StarterAgitation)).toEqual({ inoculationRate: NaN, grownB: NaN, totalB: NaN })
+  test('returns NaN growth for untyped prototype, null, undefined, or unknown agitation keys', () => {
+    const allNaN = { inoculationRate: NaN, grownB: NaN, totalB: NaN }
+    for (const bad of ['toString', 'constructor', '__proto__', 'unknown', null, undefined]) {
+      const agitation = bad as unknown as StarterAgitation
+      expect(starterGrowth(100, 100, agitation)).toEqual(allNaN)
+      expect(starterGrowth(0, 100, agitation)).toEqual(allNaN)
+      expect(starterGrowth(97, 0, agitation)).toEqual(allNaN)
+    }
   })
 })
