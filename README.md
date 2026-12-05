@@ -288,6 +288,8 @@ Chalk (`CaCO₃`) Δions are the stoichiometric table values (dissolve-with-CO�
 
 #### `lacticAlkalinityDrop(ml, gallons, strengthPercent?): number`
 
+Uses the 88 % lactic acid density (`1.206 g/mL`) and scales linearly by `strengthPercent`; accurate within ~2 % across 80–88 % food-grade acid and overestimates dilute solutions (for example ~18 % high at 10 %).
+
 | Call | Result |
 |------|--------|
 | `lacticAlkalinityDrop(1, 1, 88)` | 155.6 |

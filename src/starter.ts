@@ -15,7 +15,6 @@
 //    is stated for stir plates and may overestimate for starters above ~5 L.
 
 import { predictedOG } from './og';
-import { sgToPoints } from './conversions';
 import { LITERS_PER_US_GAL } from './water';
 
 const GRAMS_PER_LB = 453.59237;
@@ -83,7 +82,7 @@ export function dmeForGravity(sg: number, liters: number, ppg: number = DME_PPG)
     return 0;
   }
   const gallons = liters / LITERS_PER_US_GAL;
-  const pounds = (sgToPoints(sg) * gallons) / ppg;
+  const pounds = ((sg - 1) * 1000 * gallons) / ppg;
   return Number((pounds * GRAMS_PER_LB).toFixed(1)) + 0;
 }
 
@@ -93,7 +92,7 @@ export function starterGravity(dmeGrams: number, liters: number, ppg: number = D
 }
 
 function rawGrowthPerGram(inoculationBPerG: number, agitation: StarterAgitation): number {
-  if (Number.isNaN(inoculationBPerG)) {
+  if (Number.isNaN(inoculationBPerG) || !Object.prototype.hasOwnProperty.call(STARTER_GROWTH_B_PER_G, agitation)) {
     return NaN;
   }
   if (inoculationBPerG > STARTER_MAX_INOCULATION_B_PER_G) {
@@ -118,7 +117,11 @@ function roundTenths(value: number): number {
 
 // Cells after a starter. totalB is startCellsB + grownB, rounded to tenths. With no starting cells or extract there is no growth.
 export function starterGrowth(startCellsB: number, extractGrams: number, agitation: StarterAgitation): StarterGrowth {
-  if (Number.isNaN(startCellsB) || Number.isNaN(extractGrams)) {
+  if (
+    Number.isNaN(startCellsB) ||
+    Number.isNaN(extractGrams) ||
+    !Object.prototype.hasOwnProperty.call(STARTER_GROWTH_B_PER_G, agitation)
+  ) {
     return { inoculationRate: NaN, grownB: NaN, totalB: NaN };
   }
   if (extractGrams === 0 || startCellsB === 0) {

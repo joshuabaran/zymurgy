@@ -199,7 +199,7 @@ describe('starterGrowth', () => {
     }
   })
   test('returns NaN growth for untyped prototype or unknown agitation keys', () => {
-    expect(starterGrowth(100, 100, 'toString' as StarterAgitation)).toEqual({ inoculationRate: 1, grownB: NaN, totalB: NaN })
+    expect(starterGrowth(100, 100, 'toString' as StarterAgitation)).toEqual({ inoculationRate: NaN, grownB: NaN, totalB: NaN })
     expect(starterGrowth(0, 100, 'constructor' as StarterAgitation)).toEqual({ inoculationRate: NaN, grownB: NaN, totalB: NaN })
   })
 })

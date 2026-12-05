@@ -71,9 +71,21 @@ export type WaterSaltAddition = {
   grams: number;
 };
 
+const NAN_IONS: Readonly<WaterIons> = Object.freeze({
+  ca: NaN,
+  mg: NaN,
+  na: NaN,
+  cl: NaN,
+  so4: NaN,
+  alkalinity: NaN,
+});
+
+function rawResidualAlkalinity(ions: WaterIons): number {
+  return ions.alkalinity - (ions.ca / 1.4 + ions.mg / 1.7);
+}
+
 export function residualAlkalinity(ions: WaterIons): number {
-  const ra = ions.alkalinity - (ions.ca / 1.4 + ions.mg / 1.7);
-  return Number(ra.toFixed(1)) + 0;
+  return Number(rawResidualAlkalinity(ions).toFixed(1)) + 0;
 }
 
 export function saltIonDelta(salt: WaterSalt, grams: number, gallons: number): WaterIons {
@@ -174,7 +186,7 @@ export function estimatedMashPH(
   thicknessLPerKg: number = DEFAULT_MASH_THICKNESS_L_PER_KG,
   roastedFraction: number = 0
 ): number {
-  return troesterMashPH(residualAlkalinity(ions), colorSRM, thicknessLPerKg, roastedFraction);
+  return troesterMashPH(rawResidualAlkalinity(ions), colorSRM, thicknessLPerKg, roastedFraction);
 }
 
 function roundIons(ions: WaterIons): WaterIons {
@@ -189,6 +201,9 @@ function roundIons(ions: WaterIons): WaterIons {
 }
 
 function rawSaltIonDelta(salt: WaterSalt, grams: number, gallons: number): WaterIons {
+  if (!Object.prototype.hasOwnProperty.call(SALT_PPM_PER_G_PER_GAL, salt)) {
+    return {...NAN_IONS};
+  }
   if (gallons === 0) {
     return {...RO_WATER};
   }

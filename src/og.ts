@@ -10,8 +10,12 @@ export type PredictedOGFermentable = {
   lateAddition?: boolean;
 };
 
+function rawExtractPercentToPPG(extractPercent: number): number {
+  return (extractPercent / 100) * SUCROSE_PPG;
+}
+
 export function extractPercentToPPG(extractPercent: number): number {
-  return Number(((extractPercent / 100) * SUCROSE_PPG).toFixed(1)) + 0;
+  return Number(rawExtractPercentToPPG(extractPercent).toFixed(1)) + 0;
 }
 
 export function fermentablePoints(amountLb: number, ppg: number): number {
@@ -33,7 +37,7 @@ export function predictedOG(
   for (const fermentable of fermentables) {
     const ppg = fermentable.ppg !== undefined
       ? fermentable.ppg
-      : extractPercentToPPG(fermentable.extractPercent ?? 0);
+      : rawExtractPercentToPPG(fermentable.extractPercent ?? 0);
     const points = fermentablePoints(fermentable.amountLb, ppg);
     if (fermentable.lateAddition) {
       lateSugarPoints += points;
