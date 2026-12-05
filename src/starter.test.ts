@@ -180,4 +180,11 @@ describe('starterGrowth', () => {
     expect(targetCells(0.75, -0.001, 1)).toBe(0)
     expect(starterGrowth(-0.001, 100, 'stirPlate').inoculationRate).toBe(0)
   })
+  test('propagates NaN across all agitation modes', () => {
+    expect(starterGrowthPerGram(NaN, 'stirPlate')).toBeNaN()
+    expect(starterGrowthPerGram(NaN, 'shaken')).toBeNaN()
+    expect(starterGrowthPerGram(NaN, 'none')).toBeNaN()
+    expect(starterGrowth(NaN, 100, 'shaken').grownB).toBeNaN()
+    expect(starterGrowth(NaN, 100, 'none').grownB).toBeNaN()
+  })
 })

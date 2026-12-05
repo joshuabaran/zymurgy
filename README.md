@@ -360,9 +360,9 @@ Kai Troester's (Braukaiser) model, in billions of cells grown per gram of extrac
 | 76 B (30 days) | 151.1 g (1.5 L) | shaken | 93.7 B | 169.7 B |
 | 400 B | 100 g | stir plate | 0 | 400 B |
 
-`totalB` is always `startCellsB + grownB` (both rounded to tenths). With `0` g of extract, nothing grows. Treat results as **±15 %** estimates. The model is stated for stir plates and may overestimate for starters above about 5 L.
+`totalB` is always `startCellsB + grownB` (both rounded to tenths). With `0` starting cells or `0` g of extract, nothing grows. Treat results as **±15 %** estimates. The model is stated for stir plates and may overestimate for starters above about 5 L.
 
-Like the rest of the library, only exactly-zero volumes and extract get a sentinel (`0`, `1`, or the starting cells). Negative inputs run through the formulas unchanged.
+Like the rest of the library, only exactly-zero volumes, starting cells, and extract get a sentinel (`0`, `1`, or the starting cells). Negative inputs run through the formulas unchanged.
 
 ## Development
 

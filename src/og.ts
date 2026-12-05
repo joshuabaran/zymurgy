@@ -11,11 +11,11 @@ export type PredictedOGFermentable = {
 };
 
 export function extractPercentToPPG(extractPercent: number): number {
-  return Number(((extractPercent / 100) * SUCROSE_PPG).toFixed(1));
+  return Number(((extractPercent / 100) * SUCROSE_PPG).toFixed(1)) + 0;
 }
 
 export function fermentablePoints(amountLb: number, ppg: number): number {
-  return amountLb * ppg;
+  return amountLb * ppg + 0;
 }
 
 export function predictedOG(
@@ -43,5 +43,5 @@ export function predictedOG(
   }
 
   const ogPoints = (mashPoints * (efficiencyPercent / 100) + lateSugarPoints) / batchGal;
-  return Number((1 + ogPoints / 1000).toFixed(3));
+  return Number((1 + ogPoints / 1000).toFixed(3)) + 0;
 }

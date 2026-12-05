@@ -73,7 +73,7 @@ export type WaterSaltAddition = {
 
 export function residualAlkalinity(ions: WaterIons): number {
   const ra = ions.alkalinity - (ions.ca / 1.4 + ions.mg / 1.7);
-  return Number(ra.toFixed(1)) || 0;
+  return Number(ra.toFixed(1)) + 0;
 }
 
 export function saltIonDelta(salt: WaterSalt, grams: number, gallons: number): WaterIons {
@@ -122,7 +122,7 @@ export function lacticAlkalinityDrop(
   gallons: number,
   strengthPercent: number = DEFAULT_LACTIC_STRENGTH_PERCENT
 ): number {
-  return Number(rawLacticDropPpm(ml, gallons * LITERS_PER_US_GAL, strengthPercent).toFixed(1)) || 0;
+  return Number(rawLacticDropPpm(ml, gallons * LITERS_PER_US_GAL, strengthPercent).toFixed(1)) + 0;
 }
 
 export function lacticAlkalinityDropSI(
@@ -130,7 +130,7 @@ export function lacticAlkalinityDropSI(
   liters: number,
   strengthPercent: number = DEFAULT_LACTIC_STRENGTH_PERCENT
 ): number {
-  return Number(rawLacticDropPpm(ml, liters, strengthPercent).toFixed(1)) || 0;
+  return Number(rawLacticDropPpm(ml, liters, strengthPercent).toFixed(1)) + 0;
 }
 
 export function applyLactic(
@@ -146,14 +146,14 @@ export function applyLactic(
 }
 
 export function troesterRaPhSlope(thicknessLPerKg: number): number {
-  return 0.013 * thicknessLPerKg + 0.013;
+  return 0.013 * thicknessLPerKg + 0.013 + 0;
 }
 
 export function troesterColorPhShift(colorSRM: number, roastedFraction: number = 0): number {
   const coeff =
     TROESTER_NON_ROAST_COLOR_COEFF * (1 - roastedFraction) +
     TROESTER_ROAST_COLOR_COEFF * roastedFraction;
-  return -(colorSRM * coeff) / TROESTER_COLOR_PLATO_REF;
+  return -(colorSRM * coeff) / TROESTER_COLOR_PLATO_REF + 0;
 }
 
 export function troesterMashPH(
@@ -165,7 +165,7 @@ export function troesterMashPH(
   const di = TROESTER_DI_MASH_PH + troesterColorPhShift(colorSRM, roastedFraction);
   const ph = di + (raPpm / MEQ_TO_PPM_CACO3) * troesterRaPhSlope(thicknessLPerKg);
   // 1e-8 nudges binary 5.565 (2 SRM DI) so toFixed matches the published 5.57 golden.
-  return Number((Math.round(ph * 100 + 1e-8) / 100).toFixed(2));
+  return Number((Math.round(ph * 100 + 1e-8) / 100).toFixed(2)) + 0;
 }
 
 export function estimatedMashPH(
@@ -179,12 +179,12 @@ export function estimatedMashPH(
 
 function roundIons(ions: WaterIons): WaterIons {
   return {
-    ca: Number(ions.ca.toFixed(1)) || 0,
-    mg: Number(ions.mg.toFixed(1)) || 0,
-    na: Number(ions.na.toFixed(1)) || 0,
-    cl: Number(ions.cl.toFixed(1)) || 0,
-    so4: Number(ions.so4.toFixed(1)) || 0,
-    alkalinity: Number(ions.alkalinity.toFixed(1)) || 0,
+    ca: Number(ions.ca.toFixed(1)) + 0,
+    mg: Number(ions.mg.toFixed(1)) + 0,
+    na: Number(ions.na.toFixed(1)) + 0,
+    cl: Number(ions.cl.toFixed(1)) + 0,
+    so4: Number(ions.so4.toFixed(1)) + 0,
+    alkalinity: Number(ions.alkalinity.toFixed(1)) + 0,
   };
 }
 
