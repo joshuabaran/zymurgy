@@ -12,5 +12,5 @@ export function correctHydrometerSG(
   calibrationTempF: number = 60
 ): number {
   const corrected = sg * waterDensityFactor(sampleTempF) / waterDensityFactor(calibrationTempF);
-  return Number(corrected.toFixed(3));
+  return Number(corrected.toFixed(3)) + 0;
 }

@@ -129,6 +129,12 @@ describe('tinsethIBU', () => {
       { ...base, use: 'dryHop', timeMin: 4320 },
     ], 1.040, 20)).toBe(22.7)
   })
+  test('propagates NaN instead of zeroing the bill', () => {
+    expect(tinsethIBU([
+      { ...base, form: 'whole' },
+      { ...base, massG: NaN },
+    ], 1.040, 20)).toBeNaN()
+  })
 })
 
 describe('HOP_FORM_FACTOR', () => {

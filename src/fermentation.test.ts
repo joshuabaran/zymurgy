@@ -11,6 +11,9 @@ describe('abv', () => {
   test('estimates 6.3% for a 1.060 / 1.012 ale', () => {
     expect(abv(1.060, 1.012)).toBe(6.3)
   })
+  test('does not return -0 for tiny negative residuals', () => {
+    expect(abv(1.050, 1.05001)).toBe(0)
+  })
 })
 
 describe('abvAlternate', () => {

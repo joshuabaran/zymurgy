@@ -1,5 +1,15 @@
 # Changelog
 
+## Unreleased
+
+Planned for **1.7.0**. Behavior changes:
+
+- **Fix `starterGrowth` with dead yeast (`startCellsB === 0`)**: returns `0` grown cells and `0` total cells across all agitation modes instead of full growth. Negative or infinite extract with `0` starting cells also returns `0`.
+- **Guard `strikeTemperatureF` at zero mash ratio (`ratioQtPerLb === 0`)**: returns `NaN` instead of `±Infinity` (no strike water).
+- **Propagate `NaN` instead of returning `0`**: replaced `|| 0` with `+ 0` across `sgToBrix`, `sgToPlato`, `moreySRM`, `srmToEBC`, `tinsethIBU`, `residualAlkalinity`, `lacticAlkalinityDrop`, `lacticAlkalinityDropSI`, `saltIonDelta`, `addIons`, `applySalts`, `applyLactic`, and `blendWater`. As a result, `estimatedMashPH` now returns `NaN` for `NaN` ions instead of a plausible pH, and `moreySRM` returns `NaN` for negative MCU.
+- **Propagate `NaN` in `starterGrowth` and `starterGrowthPerGram`**: `NaN` in `startCellsB`, `extractGrams`, or `inoculationBPerG` now returns `NaN` across all agitation modes (`stirPlate`, `shaken`, `none`), including `(0, NaN)` and `(NaN, 0)`.
+- **Normalize `-0` to `0`**: numeric returns never emit signed `-0`.
+
 ## 1.6.1
 
 - Compile with TypeScript 7.0.2. Tests are emitted by `tsc` and run by Jest 30. `ts-jest` is removed

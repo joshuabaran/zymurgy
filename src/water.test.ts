@@ -132,6 +132,9 @@ describe('residualAlkalinity', () => {
   test('is -50 when Ca is 70 and alkalinity is 0', () => {
     expect(residualAlkalinity({ca: 70, mg: 0, na: 0, cl: 0, so4: 0, alkalinity: 0})).toBe(-50)
   })
+  test('propagates NaN', () => {
+    expect(residualAlkalinity({...RO_WATER, ca: NaN})).toBeNaN()
+  })
 })
 
 describe('troesterMashPH', () => {
@@ -161,6 +164,15 @@ describe('troesterMashPH', () => {
   test('thicker mash damps the RA shift', () => {
     expect(troesterMashPH(50, 2, 2)).toBe(5.6)
     expect(troesterMashPH(50, 2, 4)).toBe(5.63)
+  })
+  test('estimatedMashPH propagates NaN ions', () => {
+    expect(estimatedMashPH({...RO_WATER, ca: NaN}, 2)).toBeNaN()
+  })
+})
+
+describe('troesterColorPhShift', () => {
+  test('does not return -0 at 0 SRM', () => {
+    expect(troesterColorPhShift(0)).toBe(0)
   })
 })
 
@@ -211,6 +223,10 @@ describe('lacticAlkalinityDrop', () => {
     expect(lacticAlkalinityDropSI(1, 1, 88)).toBe(589.1)
     expect(lacticAlkalinityDropSI(1, LITERS_PER_US_GAL, 88)).toBe(155.6)
   })
+  test('propagates NaN', () => {
+    expect(lacticAlkalinityDrop(NaN, 5)).toBeNaN()
+    expect(lacticAlkalinityDropSI(NaN, 1)).toBeNaN()
+  })
 })
 
 describe('applyLactic / applySalts', () => {
@@ -245,6 +261,11 @@ describe('applyLactic / applySalts', () => {
       so4: 250.4,
       alkalinity: 0,
     })
+  })
+  test('addIons propagates NaN in every ion field', () => {
+    for (const key of ['ca', 'mg', 'na', 'cl', 'so4', 'alkalinity'] as const) {
+      expect(addIons(RO_WATER, {...RO_WATER, [key]: NaN})[key]).toBeNaN()
+    }
   })
 })
 

@@ -40,7 +40,7 @@ export function whirlpoolTempFactor(tempF: number): number {
 }
 
 export function tinsethUtilization(preBoilSG: number, timeMin: number): number {
-  return Number((tinsethBigness(preBoilSG) * tinsethTimeFactor(timeMin)).toFixed(4));
+  return Number((tinsethBigness(preBoilSG) * tinsethTimeFactor(timeMin)).toFixed(4)) + 0;
 }
 
 export function tinsethIBU(
@@ -70,7 +70,7 @@ export function tinsethIBU(
     ibu += mgPerL * utilization * form * hopUtilizationFactor;
   }
 
-  return Number(ibu.toFixed(1)) || 0;
+  return Number(ibu.toFixed(1)) + 0;
 }
 
 function tinsethBigness(preBoilSG: number): number {

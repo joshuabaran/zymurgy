@@ -41,6 +41,9 @@ describe('sgToBrix', () => {
   test('converts 1.179 SG to 40 Brix', () => {
     expect(sgToBrix(1.179)).toBe(40.1)
   })
+  test('propagates NaN', () => {
+    expect(sgToBrix(NaN)).toBeNaN()
+  })
 })
 
 describe('platoToSG', () => {
@@ -70,6 +73,9 @@ describe('sgToPlato', () => {
   test('converts 1.083 SG to 20 Plato', () => {
     expect(sgToPlato(1.083)).toBe(20)
   })
+  test('propagates NaN', () => {
+    expect(sgToPlato(NaN)).toBeNaN()
+  })
 })
 
 describe('sgToPoints', () => {
@@ -81,6 +87,9 @@ describe('sgToPoints', () => {
   })
   test('converts 1.083 SG to 83 points', () => {
     expect(sgToPoints(1.083)).toBe(83)
+  })
+  test('does not return -0 for tiny negative residuals', () => {
+    expect(sgToPoints(0.9999)).toBe(0)
   })
 })
 

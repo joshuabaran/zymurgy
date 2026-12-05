@@ -57,7 +57,7 @@ export type StarterGrowth = {
 
 // Cells needed, in billions: rate (M/mL/°P) × liters × °P. (rate × mL × °P is millions; the 1000s cancel.)
 export function targetCells(pitchRate: number, batchL: number, plato: number): number {
-  return Number((pitchRate * batchL * plato).toFixed(1));
+  return Number((pitchRate * batchL * plato).toFixed(1)) + 0;
 }
 
 // The pitch rate (M/mL/°P) a cell count gives. Returns 0 when the batch has no volume or extract.
@@ -65,7 +65,7 @@ export function pitchRateFor(cellsB: number, batchL: number, plato: number): num
   if (batchL === 0 || plato === 0) {
     return 0;
   }
-  return Number((cellsB / (batchL * plato)).toFixed(2));
+  return Number((cellsB / (batchL * plato)).toFixed(2)) + 0;
 }
 
 export function liquidYeastViability(
@@ -74,7 +74,7 @@ export function liquidYeastViability(
   dropPercentPerDay: number = DEFAULT_YEAST_VIABILITY_DROP_PERCENT_PER_DAY
 ): number {
   const viability = startPercent - dropPercentPerDay * Math.max(0, daysSinceManufacture);
-  return Number(Math.min(startPercent, Math.max(0, viability)).toFixed(1));
+  return Number(Math.min(startPercent, Math.max(0, viability)).toFixed(1)) + 0;
 }
 
 // Grams of DME for a starter of `liters` at `sg`. Returns 0 for no volume or a 0 PPG.
@@ -84,7 +84,7 @@ export function dmeForGravity(sg: number, liters: number, ppg: number = DME_PPG)
   }
   const gallons = liters / LITERS_PER_US_GAL;
   const pounds = (sgToPoints(sg) * gallons) / ppg;
-  return Number((pounds * GRAMS_PER_LB).toFixed(1));
+  return Number((pounds * GRAMS_PER_LB).toFixed(1)) + 0;
 }
 
 // Starter gravity from grams of DME in `liters`: predictedOG with the DME as a 100%-efficient addition.
@@ -93,6 +93,9 @@ export function starterGravity(dmeGrams: number, liters: number, ppg: number = D
 }
 
 function rawGrowthPerGram(inoculationBPerG: number, agitation: StarterAgitation): number {
+  if (Number.isNaN(inoculationBPerG)) {
+    return NaN;
+  }
   if (inoculationBPerG > STARTER_MAX_INOCULATION_B_PER_G) {
     return 0;
   }
@@ -113,15 +116,18 @@ function roundTenths(value: number): number {
   return Number((Math.round(value * 10 + 1e-8) / 10).toFixed(1));
 }
 
-// Cells after a starter. totalB is startCellsB + grownB, rounded to tenths. With no extract there is no growth.
+// Cells after a starter. totalB is startCellsB + grownB, rounded to tenths. With no starting cells or extract there is no growth.
 export function starterGrowth(startCellsB: number, extractGrams: number, agitation: StarterAgitation): StarterGrowth {
-  if (extractGrams === 0) {
+  if (Number.isNaN(startCellsB) || Number.isNaN(extractGrams)) {
+    return { inoculationRate: NaN, grownB: NaN, totalB: NaN };
+  }
+  if (extractGrams === 0 || startCellsB === 0) {
     return { inoculationRate: 0, grownB: 0, totalB: roundTenths(startCellsB) };
   }
   const inoculationRate = startCellsB / extractGrams;
   const grownB = roundTenths(rawGrowthPerGram(inoculationRate, agitation) * extractGrams);
   return {
-    inoculationRate: Number(inoculationRate.toFixed(2)),
+    inoculationRate: Number(inoculationRate.toFixed(2)) + 0,
     grownB,
     totalB: roundTenths(startCellsB + grownB),
   };

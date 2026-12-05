@@ -17,6 +17,9 @@ describe('boilOffGal', () => {
   test('scales a 1.5 hour boil', () => {
     expect(boilOffGal(1.25, 1.5)).toBe(1.875)
   })
+  test('does not return -0 for tiny negative residuals', () => {
+    expect(boilOffGal(1, -0.0001)).toBe(0)
+  })
 })
 
 describe('applyShrinkage', () => {
@@ -58,5 +61,10 @@ describe('strikeTemperatureF', () => {
   })
   test('estimates 162.9 F at 1.5 qt/lb from 70 F grain to 152 F', () => {
     expect(strikeTemperatureF(152, 70, 1.5)).toBe(162.9)
+  })
+  test('returns NaN when mash ratio is 0', () => {
+    expect(strikeTemperatureF(152, 70, 0)).toBeNaN()
+    expect(strikeTemperatureF(152, 152, 0)).toBeNaN()
+    expect(strikeTemperatureF(152, NaN, 0)).toBeNaN()
   })
 })
