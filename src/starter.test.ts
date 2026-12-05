@@ -2,6 +2,7 @@ import {describe, expect, test} from '@jest/globals'
 import {
   PITCH_RATE,
   STARTER_GROWTH_B_PER_G,
+  StarterAgitation,
   dmeForGravity,
   liquidYeastViability,
   pitchRateFor,
@@ -89,6 +90,10 @@ describe('dmeForGravity', () => {
   test('uses a custom PPG', () => {
     expect(dmeForGravity(1.037, 1, 45)).toBe(98.5)
   })
+  test('does not round SG to integer points before computing DME', () => {
+    expect(dmeForGravity(1.0365, 2)).toBe(198.8)
+    expect(dmeForGravity(1.0005, 0.5)).toBe(0.7)
+  })
 })
 
 describe('starterGravity', () => {
@@ -131,6 +136,11 @@ describe('starterGrowthPerGram', () => {
     expect(starterGrowthPerGram(3.51, 'stirPlate')).toBe(0)
     expect(starterGrowthPerGram(3.51, 'shaken')).toBe(0)
     expect(starterGrowthPerGram(3.51, 'none')).toBe(0)
+  })
+  test('returns NaN for untyped prototype or unknown agitation keys', () => {
+    expect(starterGrowthPerGram(1, 'constructor' as StarterAgitation)).toBeNaN()
+    expect(starterGrowthPerGram(1, 'toString' as StarterAgitation)).toBeNaN()
+    expect(starterGrowthPerGram(1, 'unknown' as StarterAgitation)).toBeNaN()
   })
 })
 
@@ -187,5 +197,9 @@ describe('starterGrowth', () => {
       expect(starterGrowth(0, NaN, agitation)).toEqual({ inoculationRate: NaN, grownB: NaN, totalB: NaN })
       expect(starterGrowth(NaN, 0, agitation)).toEqual({ inoculationRate: NaN, grownB: NaN, totalB: NaN })
     }
+  })
+  test('returns NaN growth for untyped prototype or unknown agitation keys', () => {
+    expect(starterGrowth(100, 100, 'toString' as StarterAgitation)).toEqual({ inoculationRate: 1, grownB: NaN, totalB: NaN })
+    expect(starterGrowth(0, 100, 'constructor' as StarterAgitation)).toEqual({ inoculationRate: NaN, grownB: NaN, totalB: NaN })
   })
 })
