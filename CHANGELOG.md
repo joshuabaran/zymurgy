@@ -1,8 +1,8 @@
 # Changelog
 
-## Unreleased
+## 1.7.0
 
-Planned for **1.7.0**. Behavior changes:
+Behavior changes:
 
 - **Fix `starterGrowth` with dead yeast (`startCellsB === 0`)**: returns `0` grown cells and `0` total cells across all agitation modes instead of full growth. Negative or infinite extract with `0` starting cells also returns `0`.
 - **Guard `strikeTemperatureF` at zero mash ratio (`ratioQtPerLb === 0`)**: returns `NaN` instead of `±Infinity` (no strike water).
