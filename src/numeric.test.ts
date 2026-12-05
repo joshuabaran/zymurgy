@@ -1,0 +1,58 @@
+import {describe, expect, test} from '@jest/globals'
+import {
+  abv,
+  abvAlternate,
+  apparentAttenuation,
+  applyShrinkage,
+  boilOffGal,
+  brixToSG,
+  correctHydrometerSG,
+  dmeForGravity,
+  extractPercentToPPG,
+  fermentablePoints,
+  grainAbsorptionGal,
+  liquidYeastViability,
+  maltColorUnits,
+  pitchRateFor,
+  pointsToSG,
+  predictedFG,
+  predictedOG,
+  sgToPoints,
+  starterGrowth,
+  strikeTemperatureF,
+  targetCells,
+  tinsethUtilization,
+  troesterColorPhShift,
+  undoShrinkage,
+} from './index'
+
+describe('numeric -0 normalization', () => {
+  test.each([
+    ['abv', () => abv(1.05, 1.05001)],
+    ['abvAlternate', () => abvAlternate(1.05, 1.05001)],
+    ['apparentAttenuation', () => apparentAttenuation(1.05, 1.05001)],
+    ['applyShrinkage', () => applyShrinkage(-0.0001)],
+    ['boilOffGal', () => boilOffGal(1, -0.0001)],
+    ['brixToSG', () => brixToSG(-2151)],
+    ['correctHydrometerSG', () => correctHydrometerSG(-0.0001, 60)],
+    ['dmeForGravity', () => dmeForGravity(1.001, -0.0001)],
+    ['extractPercentToPPG', () => extractPercentToPPG(-0.001)],
+    ['fermentablePoints', () => fermentablePoints(0, -36)],
+    ['grainAbsorptionGal', () => grainAbsorptionGal(-0.001, 0.12)],
+    ['liquidYeastViability', () => liquidYeastViability(0, -0.01)],
+    ['maltColorUnits', () => maltColorUnits(0, -1, 5)],
+    ['pitchRateFor', () => pitchRateFor(-0.001, 20, 12)],
+    ['pointsToSG', () => pointsToSG(-1000.0001)],
+    ['predictedFG', () => predictedFG(0, -0.04)],
+    ['predictedOG', () => predictedOG([{ amountLb: -1000.0001, ppg: 1 }], 100, 1)],
+    ['sgToPoints', () => sgToPoints(0.9999)],
+    ['starterGrowth.inoculationRate', () => starterGrowth(-0.001, 100, 'stirPlate').inoculationRate],
+    ['strikeTemperatureF', () => strikeTemperatureF(0, 0.01, 1.25)],
+    ['targetCells', () => targetCells(0.75, -0.001, 1)],
+    ['tinsethUtilization', () => tinsethUtilization(1.05, -0.0001)],
+    ['troesterColorPhShift', () => troesterColorPhShift(0)],
+    ['undoShrinkage', () => undoShrinkage(-0.0001)],
+  ])('%s does not return -0', (_name, fn) => {
+    expect(fn()).toBe(0)
+  })
+})

@@ -146,7 +146,7 @@ export function applyLactic(
 }
 
 export function troesterRaPhSlope(thicknessLPerKg: number): number {
-  return 0.013 * thicknessLPerKg + 0.013 + 0;
+  return 0.013 * thicknessLPerKg + 0.013;
 }
 
 export function troesterColorPhShift(colorSRM: number, roastedFraction: number = 0): number {
@@ -165,7 +165,7 @@ export function troesterMashPH(
   const di = TROESTER_DI_MASH_PH + troesterColorPhShift(colorSRM, roastedFraction);
   const ph = di + (raPpm / MEQ_TO_PPM_CACO3) * troesterRaPhSlope(thicknessLPerKg);
   // 1e-8 nudges binary 5.565 (2 SRM DI) so toFixed matches the published 5.57 golden.
-  return Number((Math.round(ph * 100 + 1e-8) / 100).toFixed(2)) + 0;
+  return Number((Math.round(ph * 100 + 1e-8) / 100).toFixed(2));
 }
 
 export function estimatedMashPH(

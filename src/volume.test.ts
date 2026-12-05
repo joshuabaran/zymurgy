@@ -62,8 +62,9 @@ describe('strikeTemperatureF', () => {
   test('estimates 162.9 F at 1.5 qt/lb from 70 F grain to 152 F', () => {
     expect(strikeTemperatureF(152, 70, 1.5)).toBe(162.9)
   })
-  test('returns target temperature when mash ratio is 0', () => {
-    expect(strikeTemperatureF(152, 70, 0)).toBe(152)
-    expect(strikeTemperatureF(152, 152, 0)).toBe(152)
+  test('returns NaN when mash ratio is 0', () => {
+    expect(strikeTemperatureF(152, 70, 0)).toBeNaN()
+    expect(strikeTemperatureF(152, 152, 0)).toBeNaN()
+    expect(strikeTemperatureF(152, NaN, 0)).toBeNaN()
   })
 })

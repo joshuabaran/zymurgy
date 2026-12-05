@@ -23,7 +23,7 @@ After changing `src/`, run tests. If the public API or emitted JS/types change, 
 - TypeScript, `strict: true`, target ES2016, CommonJS. CI runs on Node 26.
 - Named exports only. Keep functions pure and synchronous.
 - Match existing style in the file you edit (2-space indent). `src/*.ts` uses semicolons; tests generally omit them and use single quotes.
-- Round conversion results with `Number(x.toFixed(n))`: specific gravity to 3 decimal places, Brix/Plato to 1, gravity points to 0, ABV and apparent attenuation to 1, yeast cells (B) / DME grams / viability % to 1, inoculation and pitch rates to 2. Round once at the end of a calculation, not per step. Add `+ 0` on rounded returns so tiny negative residuals become `0` while `NaN` still propagates.
+- Round conversion results with `Number(x.toFixed(n))`: specific gravity to 3 decimal places, Brix/Plato to 1, gravity points to 0, ABV and apparent attenuation to 1, yeast cells (B) / DME grams / viability % to 1, inoculation and pitch rates to 2. Round once at the end of a calculation, not per step. Add `+ 0` on numeric returns that can yield `-0` so tiny negative residuals become `0` while `NaN` still propagates.
 - Do not add a bundler, linter, formatter, or runtime dependency unless the task requires it.
 
 ## Domain

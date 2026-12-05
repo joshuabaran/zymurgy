@@ -107,17 +107,20 @@ function rawGrowthPerGram(inoculationBPerG: number, agitation: StarterAgitation)
 
 // Growth in B cells per gram of extract for an inoculation rate in B cells per gram of extract.
 export function starterGrowthPerGram(inoculationBPerG: number, agitation: StarterAgitation): number {
-  return Number(rawGrowthPerGram(inoculationBPerG, agitation).toFixed(3)) + 0;
+  return Number(rawGrowthPerGram(inoculationBPerG, agitation).toFixed(3));
 }
 
 // Rounds to tenths. The 1e-8 nudge (as in troesterMashPH) keeps binary halfway values like 79.05 from
 // rounding down, so grownB and totalB round the same way.
 function roundTenths(value: number): number {
-  return Number((Math.round(value * 10 + 1e-8) / 10).toFixed(1)) + 0;
+  return Number((Math.round(value * 10 + 1e-8) / 10).toFixed(1));
 }
 
 // Cells after a starter. totalB is startCellsB + grownB, rounded to tenths. With no starting cells or extract there is no growth.
 export function starterGrowth(startCellsB: number, extractGrams: number, agitation: StarterAgitation): StarterGrowth {
+  if (Number.isNaN(startCellsB) || Number.isNaN(extractGrams)) {
+    return { inoculationRate: NaN, grownB: NaN, totalB: NaN };
+  }
   if (extractGrams === 0 || startCellsB === 0) {
     return { inoculationRate: 0, grownB: 0, totalB: roundTenths(startCellsB) };
   }

@@ -247,7 +247,7 @@ Related: `tinsethUtilization(preBoilSG, timeMin)`, `whirlpoolTempFactor(tempF)`,
 
 ### Volume
 
-Thin numerics only — no vessel deadspace or 3-vessel pipeline. Shrinkage defaults to **4%**. Strike temperature is °F. Palmer: `strike_F = (0.2 / qt_per_lb) × (target_F − grain_F) + target_F`.
+Thin numerics only — no vessel deadspace or 3-vessel pipeline. Shrinkage defaults to **4%**. Strike temperature is °F. Palmer: `strike_F = (0.2 / qt_per_lb) × (target_F − grain_F) + target_F`. `strikeTemperatureF` returns `NaN` when the ratio is exactly `0` (no strike water).
 
 | Call | Result |
 |------|--------|
@@ -360,9 +360,9 @@ Kai Troester's (Braukaiser) model, in billions of cells grown per gram of extrac
 | 76 B (30 days) | 151.1 g (1.5 L) | shaken | 93.7 B | 169.7 B |
 | 400 B | 100 g | stir plate | 0 | 400 B |
 
-`totalB` is always `startCellsB + grownB` (both rounded to tenths). With `0` starting cells or `0` g of extract, nothing grows. Treat results as **±15 %** estimates. The model is stated for stir plates and may overestimate for starters above about 5 L.
+`totalB` is always `startCellsB + grownB` (both rounded to tenths). With `0` starting cells or `0` g of extract, nothing grows. The model has no lower inoculation bound, so very small starting cell counts overestimate growth. Treat results as **±15 %** estimates. The model is stated for stir plates and may overestimate for starters above about 5 L.
 
-Like the rest of the library, only exactly-zero volumes, starting cells, and extract get a sentinel (`0`, `1`, or the starting cells). Negative inputs run through the formulas unchanged.
+Like the rest of the library, only exactly-zero volumes, starting cells, extract, and mash ratios get a sentinel (`0`, `1`, the starting cells, or `NaN` for `strikeTemperatureF`). Negative inputs run through the formulas unchanged. `NaN` inputs propagate as `NaN`; results never come back as `-0`.
 
 ## Development
 

@@ -25,7 +25,7 @@ export function grainAbsorptionGal(grainLb: number, absorptionGalPerLb: number):
 // Palmer, How to Brew: strike_F = (0.2 / ratio_qt_per_lb) * (target_F - grain_F) + target_F
 export function strikeTemperatureF(targetF: number, grainF: number, ratioQtPerLb: number): number {
   if (ratioQtPerLb === 0) {
-    return Number(targetF.toFixed(1)) + 0;
+    return NaN;
   }
   const strike = (0.2 / ratioQtPerLb) * (targetF - grainF) + targetF;
   return Number(strike.toFixed(1)) + 0;

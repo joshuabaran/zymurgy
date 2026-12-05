@@ -181,10 +181,11 @@ describe('starterGrowth', () => {
     expect(starterGrowth(-0.001, 100, 'stirPlate').inoculationRate).toBe(0)
   })
   test('propagates NaN across all agitation modes', () => {
-    expect(starterGrowthPerGram(NaN, 'stirPlate')).toBeNaN()
-    expect(starterGrowthPerGram(NaN, 'shaken')).toBeNaN()
-    expect(starterGrowthPerGram(NaN, 'none')).toBeNaN()
-    expect(starterGrowth(NaN, 100, 'shaken').grownB).toBeNaN()
-    expect(starterGrowth(NaN, 100, 'none').grownB).toBeNaN()
+    for (const agitation of ['stirPlate', 'shaken', 'none'] as const) {
+      expect(starterGrowthPerGram(NaN, agitation)).toBeNaN()
+      expect(starterGrowth(NaN, 100, agitation).grownB).toBeNaN()
+      expect(starterGrowth(0, NaN, agitation)).toEqual({ inoculationRate: NaN, grownB: NaN, totalB: NaN })
+      expect(starterGrowth(NaN, 0, agitation)).toEqual({ inoculationRate: NaN, grownB: NaN, totalB: NaN })
+    }
   })
 })

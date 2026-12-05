@@ -144,7 +144,6 @@ describe('troesterMashPH', () => {
   })
   test('is 5.60 for RA 0 and 0 SRM', () => {
     expect(troesterMashPH(0, 0)).toBe(5.6)
-    expect(troesterColorPhShift(0)).toBe(0)
   })
   test('lowers DI mash pH for mid color with no roast', () => {
     expect(troesterMashPH(0, 10)).toBe(5.43)
@@ -165,6 +164,15 @@ describe('troesterMashPH', () => {
   test('thicker mash damps the RA shift', () => {
     expect(troesterMashPH(50, 2, 2)).toBe(5.6)
     expect(troesterMashPH(50, 2, 4)).toBe(5.63)
+  })
+  test('estimatedMashPH propagates NaN ions', () => {
+    expect(estimatedMashPH({...RO_WATER, ca: NaN}, 2)).toBeNaN()
+  })
+})
+
+describe('troesterColorPhShift', () => {
+  test('does not return -0 at 0 SRM', () => {
+    expect(troesterColorPhShift(0)).toBe(0)
   })
 })
 
@@ -254,8 +262,10 @@ describe('applyLactic / applySalts', () => {
       alkalinity: 0,
     })
   })
-  test('addIons propagates NaN in an ion field', () => {
-    expect(addIons(RO_WATER, {...RO_WATER, ca: NaN}).ca).toBeNaN()
+  test('addIons propagates NaN in every ion field', () => {
+    for (const key of ['ca', 'mg', 'na', 'cl', 'so4', 'alkalinity'] as const) {
+      expect(addIons(RO_WATER, {...RO_WATER, [key]: NaN})[key]).toBeNaN()
+    }
   })
 })
 

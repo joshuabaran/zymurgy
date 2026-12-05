@@ -36,7 +36,7 @@ export function whirlpoolTempFactor(tempF: number): number {
   const t = (tempF - 170) / (212 - 170);
   const factor = 0.15 + 0.85 * t;
   const clamped = factor < 0.15 ? 0.15 : factor > 1 ? 1 : factor;
-  return Number(clamped.toFixed(3)) + 0;
+  return Number(clamped.toFixed(3));
 }
 
 export function tinsethUtilization(preBoilSG: number, timeMin: number): number {
