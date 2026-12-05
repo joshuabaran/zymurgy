@@ -171,4 +171,13 @@ describe('starterGrowth', () => {
   test('no extract means no growth', () => {
     expect(starterGrowth(97, 0, 'stirPlate')).toEqual({ inoculationRate: 0, grownB: 0, totalB: 97 })
   })
+  test('dead yeast grows nothing across all agitation modes', () => {
+    expect(starterGrowth(0, 100.8, 'stirPlate')).toEqual({ inoculationRate: 0, grownB: 0, totalB: 0 })
+    expect(starterGrowth(0, 151.1, 'shaken')).toEqual({ inoculationRate: 0, grownB: 0, totalB: 0 })
+    expect(starterGrowth(0, 151.1, 'none')).toEqual({ inoculationRate: 0, grownB: 0, totalB: 0 })
+  })
+  test('does not leak -0 for tiny negative inputs rounding to zero', () => {
+    expect(targetCells(0.75, -0.001, 1)).toBe(0)
+    expect(starterGrowth(-0.001, 100, 'stirPlate').inoculationRate).toBe(0)
+  })
 })

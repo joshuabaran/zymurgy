@@ -11,6 +11,9 @@ describe('extractPercentToPPG', () => {
   test('converts 100% extract to sucrose PPG', () => {
     expect(extractPercentToPPG(100)).toBe(SUCROSE_PPG)
   })
+  test('does not return -0 for tiny negative residuals', () => {
+    expect(extractPercentToPPG(-0.001)).toBe(0)
+  })
 })
 
 describe('fermentablePoints', () => {

@@ -29,6 +29,10 @@ describe('moreySRM', () => {
   test('estimates 21.8 SRM at MCU 50', () => {
     expect(moreySRM(50)).toBe(21.8)
   })
+  test('propagates NaN for negative MCU and NaN input', () => {
+    expect(moreySRM(-5)).toBeNaN()
+    expect(moreySRM(NaN)).toBeNaN()
+  })
 })
 
 describe('srmToEBC', () => {
@@ -40,5 +44,8 @@ describe('srmToEBC', () => {
   })
   test('converts 10 SRM to 19.7 EBC', () => {
     expect(srmToEBC(10)).toBe(19.7)
+  })
+  test('propagates NaN', () => {
+    expect(srmToEBC(NaN)).toBeNaN()
   })
 })

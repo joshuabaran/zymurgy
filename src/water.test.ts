@@ -132,6 +132,9 @@ describe('residualAlkalinity', () => {
   test('is -50 when Ca is 70 and alkalinity is 0', () => {
     expect(residualAlkalinity({ca: 70, mg: 0, na: 0, cl: 0, so4: 0, alkalinity: 0})).toBe(-50)
   })
+  test('propagates NaN', () => {
+    expect(residualAlkalinity({...RO_WATER, ca: NaN})).toBeNaN()
+  })
 })
 
 describe('troesterMashPH', () => {
@@ -141,6 +144,7 @@ describe('troesterMashPH', () => {
   })
   test('is 5.60 for RA 0 and 0 SRM', () => {
     expect(troesterMashPH(0, 0)).toBe(5.6)
+    expect(troesterColorPhShift(0)).toBe(0)
   })
   test('lowers DI mash pH for mid color with no roast', () => {
     expect(troesterMashPH(0, 10)).toBe(5.43)
@@ -211,6 +215,10 @@ describe('lacticAlkalinityDrop', () => {
     expect(lacticAlkalinityDropSI(1, 1, 88)).toBe(589.1)
     expect(lacticAlkalinityDropSI(1, LITERS_PER_US_GAL, 88)).toBe(155.6)
   })
+  test('propagates NaN', () => {
+    expect(lacticAlkalinityDrop(NaN, 5)).toBeNaN()
+    expect(lacticAlkalinityDropSI(NaN, 1)).toBeNaN()
+  })
 })
 
 describe('applyLactic / applySalts', () => {
@@ -245,6 +253,9 @@ describe('applyLactic / applySalts', () => {
       so4: 250.4,
       alkalinity: 0,
     })
+  })
+  test('addIons propagates NaN in an ion field', () => {
+    expect(addIons(RO_WATER, {...RO_WATER, ca: NaN}).ca).toBeNaN()
   })
 })
 
